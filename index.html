@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Mitr:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF8F0;
+      --bg-peach: #FFE8DC;
+      --card-bg: #FFFFFF;
+      --text-main: #5A463B;
+      --text-soft: #8A7163;
+      --accent-pink: #F29CA3;
+      --accent-warm: #E8B4A0;
+      --accent-gold: #F4C983;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Mali', 'Mitr', sans-serif;
+      background: linear-gradient(180deg, var(--bg-cream) 0%, #FFF2E8 50%, var(--bg-peach) 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Floating sparkles / hearts background */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0.45;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Hero Section */
+    header {
+      text-align: center;
+      padding: 48px 20px 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.85);
+      color: #D47A82;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(242, 156, 163, 0.25);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #4E3A30;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--text-soft);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Warm Letter Card */
+    .letter-section {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 36px 28px;
+      margin: 28px auto 52px;
+      box-shadow: 0 12px 35px rgba(138, 113, 99, 0.12);
+      border: 2px solid #FFE4D9;
+      text-align: center;
+    }
+
+    .letter-section h2 {
+      font-size: 1.5rem;
+      color: #D47A82;
+      margin-bottom: 18px;
+    }
+
+    .letter-text p {
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .highlight {
+      background: linear-gradient(transparent 60%, #FFE0E3 60%);
+      font-weight: 700;
+      padding: 0 4px;
+    }
+
+    /* Gallery Section */
+    .section-title {
+      text-align: center;
+      font-size: 1.6rem;
+      color: #4E3A30;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-soft);
+      margin-bottom: 32px;
+      font-size: 0.98rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 28px;
+      padding: 10px 0 40px;
+    }
+
+    .polaroid {
+      background: var(--card-bg);
+      padding: 14px 14px 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(138, 113, 99, 0.14);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: 0 16px 32px rgba(138, 113, 99, 0.22);
+      z-index: 2;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 10px;
+      background-color: #F7ECE5;
+      display: block;
+    }
+
+    .caption {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* Interactive Button */
+    .surprise-box {
+      text-align: center;
+      margin-top: 24px;
+      padding: 36px 24px;
+      background: #FFFFFF;
+      border-radius: 28px;
+      box-shadow: 0 12px 35px rgba(138, 113, 99, 0.12);
+      border: 2px dashed var(--accent-warm);
+    }
+
+    .btn-love {
+      background: linear-gradient(135deg, #F4979E 0%, #F7B5A5 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(244, 151, 158, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-love:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(244, 151, 158, 0.5);
+    }
+
+    .secret-message {
+      display: none;
+      margin-top: 22px;
+      font-size: 1.15rem;
+      color: #C96A73;
+      font-weight: 600;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-bg" id="floatingBg"></div>
+
+  <div class="container">
+    <header>
+      <div class="badge">✨ Welcome to 2027 ✨</div>
+      <h1>Happy New Year นะอ้วนนนนนนนนนนน</h1>
+      <p class="subtitle">ขอบคุณที่เป็นรอยยิ้ม เป็นความสบายใจ และอยู่ข้างๆ กันในทุกวันของปีที่ผ่านมานะ</p>
+    </header>
+
+    <section class="letter-section">
+      <h2>ถึงอ้วนคนที่น่ารักที่สุดในโลก ♡</h2>
+      <div class="letter-text">
+        <p>ปีที่ผ่านมาเรามีความทรงจำด้วยกันเยอะแยะเลย ทั้งเรื่องฮาๆ เรื่องกิน เรื่องดูแลกัน และโมเมนต์ธรรมดาๆ ที่พอมีอ้วนก็กลายเป็นวันที่ดีขึ้นมาทันที</p>
+        <p>เค้าอยากบอกให้อ้วนรู้ว่า <span class="highlight">เค้ารักอ้วนนะ รักทุกวัน</span> เลยจริงๆ ไม่ว่าจะวันไหน ก็ยังอยากตื่นมามีอ้วนอยู่ข้างๆ แบบนี้ไปเรื่อยๆ</p>
+        <p>แล้วก็... <span class="highlight">ขอโทษในสิ่งที่เค้าทำไม่ดีในปีนี้ด้วยนะ</span> ขอโทษที่บางทีอาจทำให้อ้วนไม่สบายใจ น้อยใจ หรือพูดจาไม่น่ารักใส่ ขอบคุณที่ยังใจดีและอยู่กับเค้านะ</p>
+        <p>ปีหน้า 2027 นี้ เค้า <span class="highlight">อยากให้เป็นปีที่ดีของพวกเรา</span> ขอให้อ้วนมีแต่รอยยิ้ม มีความสุขมากๆ สุขภาพแข็งแรง และเรามาสู้ไปด้วยกัน จับมือกันแน่นๆ นะ</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">รวมความทรงจำของพวกเรา</h2>
+    <p class="section-desc">ทุกภาพคือโมเมนต์ที่เค้าย้อนกลับมาดูทีไรก็ยิ้มได้ทุกที</p>
+
+    <section class="gallery">
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\1.jpeg" alt="นอนกับน้องแมว">
+        <div class="caption">โมเมนต์พักผ่อนนุ่มๆ กับน้องแมว 2 ตัว 🐾</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\2.jpeg" alt="กินซูชิ">
+        <div class="caption">คนอะไรกินซูชิยังทำหน้าน่ารักขนาดนี้ 🍣</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\3.jpeg" alt="แปะแผ่นเจลลดไข้">
+        <div class="caption">ตอนป่วยแปะแผ่นเจลกับกิ๊บคิตตี้ ยังน่าเอ็นดูเลย 🩹</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\4.jpeg" alt="เซลฟี่คู่ในห้อง">
+        <div class="caption">รูปคู่ธรรมดาๆ ที่ดูแล้วอบอุ่นหัวใจที่สุด 🤍</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\5.jpeg" alt="ตุ๊กตา Otterbake">
+        <div class="caption">ยิ้มแก้มปริกับกล่องน้องนาก 🎀</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\6.jpeg" alt="ถ่ายกับด้วงกว่าง">
+        <div class="caption">อยู่ด้วยกันได้ทุกโมเมนต์ แม้กระทั่งเล่นกับโอดิน🪲</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\7.jpeg" alt="กินปิ้งย่างแปะเจล">
+        <div class="caption">เยี่ยมยอดกระเทียม แปะเจลก็ยังสู้ตายเรื่องกิน 👍</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\8.jpeg" alt="สถานีรถไฟฟ้า">
+        <div class="caption">น่ารักสดใสตลอดทางเลยคนนี้ 💗</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\9.jpeg" alt="กินชาบูโต๊ะ 21">
+        <div class="caption">LUCKY ความอร่อยเต็มสิบ ความน่ารักเต็มร้อย 🍲</div>
+      </div>
+      <div class="polaroid">
+        <img src="C:\Users\41524399\OneDrive - United Test And Assembly Center Ltd\Desktop\HPNY\Image\10.jpeg" alt="รูปตอนเด็ก">
+        <div class="caption">น่ารักมาตั้งแต่เด็กจนโตเลยนะคนเก่งของเค้า 🌻</div>
+      </div>
+    </section>
+
+    <section class="surprise-box">
+      <p style="margin-bottom: 16px; color: var(--text-soft);">มีข้อความเล็กๆ ซ่อนไว้อยู่ กดปุ่มข้างล่างนี้สิ ♡</p>
+      <button class="btn-love" onclick="showLove()">กดเปิดข้อความจากเค้า 💌</button>
+      <div class="secret-message" id="secretMessage">
+        "ขอบคุณที่เกิดมาให้เค้ารักนะ รักอ้วนที่สุดเลย รักทุกวัน อยู่ด้วยกันไปทุกๆ ปีเลยนะ ♡"
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with all my love for you · Happy New Year 2027</p>
+    </footer>
+  </div>
+
+  <script>
+    // สร้างหัวใจและดาวลอยเบาๆ
+    const bg = document.getElementById('floatingBg');
+    const icons = ['♡', '✨', '🌸', '🤍', '✿'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.className = 'float-item';
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (10 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      el.style.fontSize = (14 + Math.random() * 12) + 'px';
+      bg.appendChild(el);
+    }
+
+    // ฟังก์ชันกดเปิดข้อความพร้อมหัวใจเด้ง
+    function showLove() {
+      const msg = document.getElementById('secretMessage');
+      msg.style.display = 'block';
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.textContent = ['💖', '💗', '✨', '💕'][Math.floor(Math.random() * 4)];
+        heart.style.position = 'fixed';
+        heart.style.left = (20 + Math.random() * 60) + 'vw';
+        heart.style.top = (40 + Math.random() * 40) + 'vh';
+        heart.style.fontSize = (18 + Math.random() * 14) + 'px';
+        heart.style.pointerEvents = 'none';
+        heart.style.zIndex = 999;
+        heart.style.transition = 'all 1.2s ease-out';
+        document.body.appendChild(heart);
+
+        requestAnimationFrame(() => {
+          heart.style.transform = `translateY(-${80 + Math.random() * 100}px) scale(1.3)`;
+          heart.style.opacity = '0';
+        });
+
+        setTimeout(() => heart.remove(), 1250);
+      }
+    }
+  </script>
+</body>
+</html>
